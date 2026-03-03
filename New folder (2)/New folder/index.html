@@ -1,0 +1,112 @@
+<?php
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+require 'PHPMailer/Exception.php';
+require 'PHPMailer/PHPMailer.php';
+require 'PHPMailer/SMTP.php';
+
+$sent = false;
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $mail = new PHPMailer(true);
+    try {
+        // --- GMAIL SMTP CONFIGURATION ---
+        $mail->isSMTP();
+        $mail->Host       = 'smtp.gmail.com';
+        $mail->SMTPAuth   = true;
+        $mail->Username   = 'your-email@gmail.com'; // YOUR GMAIL
+        $mail->Password   = 'abcd efgh ijkl mnop';   // YOUR 16-DIGIT APP PASSWORD
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port       = 587; // Port 587 is widely supported on InfinityFree
+
+        // --- EMAIL DETAILS ---
+        $mail->setFrom('your-email@gmail.com', 'Mater Dei Inquiry System');
+        $mail->addAddress('infomdatagaytay@gmail.com');
+        $mail->Subject = 'New Inquiry: Mater Dei Academy Website';
+        
+        $email_content = "New inquiry received from website:\n\n" .
+                         "Name: " . $_POST['name'] . "\n" .
+                         "Address: " . $_POST['address'] . "\n" .
+                         "Contact: " . $_POST['phone'] . "\n" .
+                         "Email: " . $_POST['email'] . "\n\n" .
+                         "Message:\n" . $_POST['message'];
+        
+        $mail->Body = $email_content;
+        $mail->send();
+        $sent = true;
+    } catch (Exception $e) {
+        // Silent fail or use: echo "Error: {$mail->ErrorInfo}";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry | Mater Dei Academy of Tagaytay Inc.</title>
+    <style>
+        :root { --main-blue: #002366; --bg: #f8fafc; }
+        body { font-family: 'Segoe UI', sans-serif; background-image: url('bg.png');
+background-repeat: no-repeat;
+background-size: cover; margin: 0; padding: 0; }
+        header { background: #fff; padding: 20px; text-align: center; border-bottom: 5px solid var(--main-blue); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .container { max-width: 1000px; margin: 30px auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 0 15px; }
+        .card { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); flex: 1; min-width: 320px; }
+        h1 { color: var(--main-blue); font-size: 1.5rem; margin-top: 10px; text-transform: uppercase; }
+        h2 { color: var(--main-blue); border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; font-size: 1.2rem; }
+        .req-item { margin: 10px 0; padding-left: 15px; border-left: 3px solid var(--main-blue); font-size: 0.9rem; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: var(--main-blue); color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .success { background: #d4edda; color: #155724; padding: 20px; border-radius: 8px; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mater Dei Academy of Tagaytay Incorporated</h1>
+    <p style="font-size: 0.8rem; color: #666;">J. P. Rizal St. Kaybagal South, Tagaytay City, 4120 Philippines</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Admission Requirements</h2>
+        <div class="req-item">Admission Slip (from Admission Officer)</div>
+        <div class="req-item">Latest Original Report Card/ Form 138</div>
+        <div class="req-item">Transcript of records / Form 137 SF10</div>
+        <div class="req-item">Honorable Dismissal Certificate</div>
+        <div class="req-item">Clear, Colored Copy of Proof of Birth</div>
+        <div class="req-item">Clear, Colored Copy of Proof of Baptismal Certificate</div>
+        <div class="req-item">Additional Requirements (Scholars, ESC, SHSVP)</div>
+    </div>
+
+    <div class="card">
+        <?php if ($sent): ?>
+            <div class="success">
+                <strong>Thank you for reaching out to Mater Dei Academy of Tagaytay Inc.</strong><br><br>
+                We have received your message and appreciate your interest in our institution. 
+                Our team will get back to you with a detailed response as soon as possible.
+            </div>
+            <p style="text-align: center;"><a href="index.php">← Send another inquiry</a></p>
+        <?php else: ?>
+            <h2>Contact Us Form</h2>
+            <form action="index.php" method="POST">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="address" placeholder="Address" required>
+                <input type="text" name="phone" placeholder="Contact Number" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <textarea name="message" rows="5" placeholder="Question or Inquiries" required></textarea>
+                <button type="submit">SEND INQUIRY</button>
+            </form>
+        <?php endif; ?>
+    </div>
+</div>
+
+<footer style="text-align: center; padding: 20px; color: #888; font-size: 0.8rem;">
+    &copy; 2026 Mater Dei Academy of Tagaytay Incorporated
+</footer>
+
+</body>
+</html>

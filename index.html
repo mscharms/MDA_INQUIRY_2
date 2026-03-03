@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry | Mater Dei Academy of Tagaytay Inc.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #001f3f;
+            --accent-blue: #003366;
+            --light-blue: #e6f0ff;
+            --white: #ffffff;
+            --text-dark: #2a2a2a;
+            --text-light: #666;
+            --border-light: #e8eef5;
+            --shadow-soft: 0 8px 32px rgba(0, 31, 63, 0.08);
+            --shadow-md: 0 12px 48px rgba(0, 31, 63, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-image: url(bg.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header & Logo Section */
+        header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 16px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 31, 63, 0.1);
+            box-shadow: var(--shadow-soft);
+            flex-shrink: 0;
+        }
+
+        .logo-container img {
+            max-width: 100px;
+            height: auto;
+            display: block;
+        }
+
+        .school-name {
+            color: var(--primary-blue);
+            font-family: cursive, 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3.3rem;
+            margin-top: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .school-subtitle {
+            font-size: 1.75rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-top: 3px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content Layout */
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            padding: 24px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .container::-webkit-scrollbar-thumb {
+            background: rgba(0, 31, 63, 0.2);
+            border-radius: 3px;
+        }
+
+        .container::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 31, 63, 0.3);
+        }
+
+        /* Section Styling */
+        .info-section, .contact-form-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 32px;
+            border-radius: 16px;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0, 31, 63, 0.06);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .contact-form-section 
+
+        .info-section h2, .contact-form-section h2 {
+            animation: fadeInUp 0.6s ease-out;
+            font-size: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-form-section {
+            animation-delay: 0.1s;
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .req-label {
+            font-weight: 600;
+            color: #d32f2f;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        /* Requirements List */
+        .requirements-list {
+            list-style: none;
+        }
+
+        .requirements-list li {
+            background: linear-gradient(135deg, rgba(230, 240, 255, 0.5) 0%, rgba(200, 225, 255, 0.3) 100%);
+            margin-bottom: 10px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            border-left: 3px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+
+        .requirements-list li:hover {
+            background: linear-gradient(135deg, rgba(230, 240, 255, 0.8) 0%, rgba(200, 225, 255, 0.6) 100%);
+            transform: translateX(4px);
+        }
+
+        .requirements-list li::before {
+            content: "✓";
+            color: var(--primary-blue);
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Details */
+        .contact-info {
+            margin-top: 28px;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+        }
+
+        .contact-info h2 {
+            margin-top: 28px;
+            margin-bottom: 16px;
+            font-size: 2.2rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            line-height: 1.7;
+            text-align: justify;
+            align-items: flex-start;
+            line-gap-override: 5px;
+        }
+
+        .contact-info strong {
+            color: var(--primary-blue);
+            min-width: 90px;
+            font-weight: 600;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            letter-spacing: 0.3px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(102, 102, 102, 0.4);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: rgba(255, 255, 255, 1);
+            box-shadow: 0 0 0 3px rgba(0, 31, 63, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: 'Inter', sans-serif;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 31, 63, 0.15);
+            margin-top: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 31, 63, 0.25);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Form Footer Text */
+        .form-footer {
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 16px 20px;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(0, 31, 63, 0.1);
+            background: rgba(255, 255, 255, 0.5);
+            flex-shrink: 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 16px;
+            }
+
+            .school-name {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .info-section, .contact-form-section {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 12px 0;
+            }
+
+            .logo-container img {
+                max-width: 80px;
+            }
+
+            .school-name {
+                font-size: 1rem;
+                margin-top: 6px;
+            }
+
+            .school-subtitle {
+                font-size: 0.7rem;
+            }
+
+            .container {
+                gap: 16px;
+                padding: 12px;
+            }
+
+            .info-section, .contact-form-section {
+                padding: 16px;
+            }
+
+            h2 {
+                font-size: 1.1rem;
+                margin-bottom: 14px;
+            }
+        }
+
+        label {
+font-size: 1.5rem; font-family: Calibri;
+
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <center><img src="images-removebg-preview.png" alt="Mater Dei Logo"></center>
+    </div>
+    <h1 class="school-name">Mater Dei Academy of Tagaytay Incorporated</h1>
+    <p class="school-subtitle">J.P. Rizal St. Kaybagal South, Tagaytay City, 4120 Philippines</p>
+</header>
+
+<div class="container">
+    
+    <div class="info-section">
+        <h2 style="    font-family: 'Playfair Display', serif; font-size: 2rem;">Admission Requirements</h2>
+        <span class="req-label">For New Students</span>
+        <ul class="requirements-list">
+            <li>Admission Slip (issued by the Admission Officer)</li>
+            <li>Latest Original Report Card/ Form 138</li>
+            <li>Transcript of records / Form-137 / SF10</li>
+            <li>Honorable Dismissal Certificate</li>
+            <li>Clear, Colored Copy of Proof of Birth</li>
+            <li>Clear, Colored Copy of Proof of Baptismal Certificate (If applicable)</li>
+            <li>Additional Requirements (Applicable for scholars, ESC Grantee from other ESC participating private schools, SHSVP Voucher Grantee)</li>
+
+        </ul>
+
+        <div class="contact-info">
+            <h2>Contact Info</h2>
+            <p><strong>Address: </strong>   J. P. Rizal St. Kaybagal South,           Tagaytay City, 4120 Philippines</p>
+            <p><strong>Admission: </strong>   046-8907760</p>
+            <p><strong>Directress: </strong>   046-4131630</p>
+            <p><strong>Globe: </strong>  0917-7922122</p>
+        </div>
+    </div>
+
+    <div class="contact-form-section">
+        <h2>Inquiry Form</h2>
+        <form action="https://formspree.io/f/xojnzzlr" method="POST">
+            
+            <div class="form-group" style="font-size: 1.5rem; ">
+                <label style="font-size: 1.5rem; font-family: Calibri;">Full Name</label>
+                <input type="text" name="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label>Complete Address</label>
+                <input type="text" name="address" placeholder="Barangay, City, Province" required>
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel" name="phone" placeholder="09XX-XXX-XXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Your Inquiry</label>
+                <textarea name="message" rows="4" placeholder="Please type your questions here..." required></textarea>
+            </div>
+
+            <input type="hidden" name="_next" value="https://yourdomain.com/thanks.html">
+            <input type="hidden" name="_subject" value="New Inquiry: Mater Dei Academy">
+
+            <button style="font-size: 1.5rem; font-family: Calibri;" type="submit">Submit Inquiry</button>
+        </form>
+        
+        <p class="form-footer" style="font-size: 1rem; text-align: center;">
+            All inquiries are sent to:<br><strong>infomdatagaytay@gmail.com</strong>
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 Mater Dei Academy of Tagaytay Incorporated. All Rights Reserved.
+</footer>
+
+</body>
+</html>
